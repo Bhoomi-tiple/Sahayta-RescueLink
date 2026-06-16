@@ -1,66 +1,214 @@
-# Sahayta-RescueLink
-AI-powered Emergency Medical Service platform with crash detection, hospital resource tracking, green corridor routing, and real-time emergency response.
-Sahayta (RescueLink) - Emergency Medical Service Platform
-Sahayta (also known as RescueLink) is a next-generation Emergency Medical Service (EMS) coordination platform designed to drastically reduce response times and save lives. Built as a comprehensive hackathon project, it integrates mobile crash detection, AI-powered "Green Corridor" traffic management, live hospital tracking, and community-driven first responder dispatch into a seamless digital ecosystem.
+# 🚑 Sahayta-RescueLink
 
-Sahayta System Dashboard Stack
+**AI-Powered Emergency Medical Service Platform**
 
-🎯 Key Features
-🛡️ 1. Silent Guardian (Mobile SOS App)
-Automated Crash Detection: Senses high G-force impacts automatically (mobile gyro/accelerometer tracking).
-Grace Period: Gives users a 10s cancel window to prevent false positives before deploying ambulances automatically.
-AI Triage & rPPG: Utilizes the smartphone's camera directly at the scene to measure Heart Rate & SpO₂ non-intrusively using rPPG (Remote Photoplethysmography), streaming vitals to the responding hospital instantly.
-🚑 2. Smart Green Corridor
-Intelligent Routing: Integrates deeply with Google Maps API and simulated grid nodes.
-Traffic AI Override: Predicts the ambulance route and creates a cascading real-time "Green Corridor", turning simulated traffic signals green right before the ambulance arrives, cutting EMS delay by up to 11 minutes.
-🏥 3. VitalStream & Hospital Command
-Pre-Arrival Readiness: Live telemetry (heart rate, blood oxygen) streams straight from the paramedics/user to the assigned trauma center, so doctors are fully prepped prior to the ambulance pulling in.
-HospTrack Resource Engine: Instantly evaluates bed/ICU and blood type availability across nearby hospitals relative to the victim's location.
-🙋‍♂️ 4. Community First Responder
-Pings the nearest registered lay-responders/bystanders with first aid/CPR training instantly.
-Dispatched in seconds with live navigational assistance, helping extend the "Golden Hour" of patient survival.
-🛠️ Technology Stack
-Frontend Core: React 19, JavaScript, DOM, CSS (Glassmorphism + Dark/Light adaptive themes).
-Bundler / Framework: Vite (optimized for HMR and rapid prototyping).
-Backend Core: Node.js, Express.js.
-Realtime Comms: Socket.io (for dynamic ambulance position and real-time alerts).
-Database: MongoDB (using mongodb-memory-server and ongoose for mock data validation and hackathon portability).
-Maps API: @react-google-maps/api
-🚀 Live Demo
-The project is fully containerized and hosted natively using Vercel. Live Project Link: Sahayta on Vercel
+Sahayta (RescueLink) is an intelligent Emergency Medical Service (EMS) coordination platform designed to reduce emergency response times and improve patient outcomes. The platform integrates crash detection, AI-powered traffic management, hospital resource tracking, and community first-responder assistance into a unified emergency response ecosystem.
 
-Wait! Why Vercel? This repo utilizes an advanced Vercel reverse proxy setup (vercel.json). The frontend routes natively via Vite, whilst calls to /api/* are intercepted by Vercel Serverless Functions and piped straight to the api/index.js wrapper executing our Express.js application dynamically without a dedicated secondary deployment.
+---
 
-💻 Local Development Setup
-To run everything on your local machine with full WebSocket/Socket.io capability:
+## 🌟 Project Overview
 
-1. Requirements
-Node.js v18+
-Environment variable for Google Maps (Create a .env in root)
-2. Environment Setup
-Create a .env inside the root directory and add your Google Maps SDK key:
+In emergency situations, every second matters. Sahayta aims to bridge the gap between accident occurrence and medical assistance by providing:
 
-VITE_GOOGLE_MAPS_KEY=Your_Google_Maps_Api_Key_Here
-3. Running the Backend Architecture
-Navigate to the backend and launch the Express Server.
+* Automated accident detection
+* Real-time ambulance routing
+* AI-driven Green Corridor creation
+* Hospital resource availability tracking
+* Community first responder support
+* Live patient vital monitoring
 
+---
+
+## 🎯 Key Features
+
+### 🛡️ Silent Guardian (Mobile SOS System)
+
+* Automatic crash detection using smartphone sensors
+* 10-second cancellation window to prevent false alarms
+* Emergency ambulance dispatch initiation
+* AI-powered triage support
+* Remote Photoplethysmography (rPPG) based:
+
+  * Heart Rate Monitoring
+  * SpO₂ Monitoring
+* Real-time transmission of patient vitals to hospitals
+
+---
+
+### 🚑 Smart Green Corridor
+
+* Google Maps-powered ambulance navigation
+* AI-assisted route optimization
+* Dynamic traffic signal prioritization
+* Real-time corridor generation ahead of ambulance movement
+* Reduced emergency response delays
+
+---
+
+### 🏥 VitalStream & Hospital Command Center
+
+* Live patient telemetry streaming
+* Hospital preparedness before ambulance arrival
+* ICU and bed availability tracking
+* Blood type inventory monitoring
+* Nearest suitable hospital recommendation
+
+---
+
+### 🙋 Community First Responder Network
+
+* Instant notification to nearby trained responders
+* CPR and first-aid volunteer assistance
+* Real-time navigation support
+* Improved Golden Hour survival chances
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+* React 19
+* JavaScript (ES6+)
+* HTML5
+* CSS3
+* Vite
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB
+* mongodb-memory-server
+
+### Real-Time Communication
+
+* Socket.io
+
+### Maps & Location Services
+
+* Google Maps API
+* @react-google-maps/api
+
+### Deployment
+
+* Vercel
+
+---
+
+## 📂 Project Architecture
+
+### Frontend Components
+
+| Component              | Description                                |
+| ---------------------- | ------------------------------------------ |
+| App.jsx                | Main application controller and routing    |
+| LandingPage.jsx        | User landing interface                     |
+| BystanderSOS.jsx       | Emergency SOS and crash response interface |
+| AmbulanceNavigator.jsx | Ambulance driver navigation dashboard      |
+| LiveTrackingMap.jsx    | Real-time dispatch monitoring dashboard    |
+
+### Backend Components
+
+| Component          | Description                     |
+| ------------------ | ------------------------------- |
+| server.js          | Express server and API handlers |
+| Socket.io Services | Real-time communication         |
+| Route Controllers  | Emergency dispatch management   |
+
+---
+
+## 🚀 Live Demo
+
+🔗 **Project Link:**
+https://sahayta-nirmaan-hackathon.vercel.app/
+
+---
+
+## 💻 Local Installation
+
+### Prerequisites
+
+* Node.js v18+
+* Google Maps API Key
+
+### Clone Repository
+
+```bash
+git clone https://github.com/your-username/Sahayta-RescueLink.git
+cd Sahayta-RescueLink
+```
+
+### Configure Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+VITE_GOOGLE_MAPS_KEY=YOUR_GOOGLE_MAPS_API_KEY
+```
+
+### Start Backend
+
+```bash
 cd backend
 npm install
 node server.js
-(Runs on localhost:3000)
+```
 
-4. Running the Frontend Interfaces
-Open a new terminal at the root directory to run the React application:
+Backend runs on:
 
+```text
+http://localhost:3000
+```
+
+### Start Frontend
+
+Open a new terminal:
+
+```bash
 npm install
 npm run dev
-(Runs on localhost:5173/5174 and proxies all /api requests seamlessly to the backend)
+```
 
-📑 Core Component Architecture
-App.jsx: Main Controller & Routing wrapper (incorporates MapsLoadedContext).
-BystanderSOS.jsx: The mobile interface triggered directly by accidents. Houses camera access handles, AI triage UI, and countdown logic.
-LandingPage.jsx: Animated entry-point utilizing custom JS keyframes and interactive SVG routing simulators.
-AmbulanceNavigator.jsx: The interface rendered for EMS drivers, showing dynamic route shifts.
-LiveTrackingMap.jsx: Dispatch-level Map that provides total situational overview across city blocks.
-server.js: REST controllers mapping out simulated routes, resolving SOS hooks, and firing live socket hooks.
-Project configured specifically as part of the Sahayta Hackathon Sprint.
+Frontend runs on:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 🔄 Deployment Architecture
+
+The application uses Vercel Serverless Functions and reverse proxy routing.
+
+* Frontend served through Vite
+* `/api/*` requests redirected via `vercel.json`
+* Express backend executed through serverless functions
+* Single deployment architecture
+
+---
+
+## 📈 Future Enhancements
+
+* Integration with real emergency services
+* AI-powered accident severity prediction
+* Wearable device integration
+* Multi-city deployment support
+* Advanced hospital analytics
+* Voice-based emergency assistance
+
+---
+
+## 👥 Team Project
+
+This project was developed as part of a Hackathon initiative focused on improving emergency healthcare response systems through technology.
+
+---
+
+## 📄 License
+
+This project is intended for educational, research, and hackathon purposes.
